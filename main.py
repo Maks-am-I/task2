@@ -20,3 +20,8 @@ def task_1(array_a, array_b):
     count_a = Counter(array_a)
     count_b = Counter(array_b)
     return [x for x in count_a if count_a[x] == 1 and count_b[x] > 1]
+
+
+def task_2(array_a, array_b):
+    values_b = set(array_b)
+    return [x for x in array_a if x not in values_b]
