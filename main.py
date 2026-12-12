@@ -1,3 +1,6 @@
+from collections import Counter
+
+
 def show_menu():
     print('\n1. Задание 1.9')
     print('2. Задание 2.9')
@@ -11,3 +14,9 @@ def read_array(name):
             return list(map(int, input(f'Массив {name}: ').split()))
         except ValueError:
             print('Ошибка: введите целые числа через пробел.')
+
+
+def task_1(array_a, array_b):
+    count_a = Counter(array_a)
+    count_b = Counter(array_b)
+    return [x for x in count_a if count_a[x] == 1 and count_b[x] > 1]
