@@ -31,3 +31,25 @@ def task_3(array_a, array_b):
     count_a = Counter(array_a)
     count_b = Counter(array_b)
     return [x for x in count_a if count_a[x] == count_b[x] == 1]
+
+
+def main():
+    tasks = {'1': task_1, '2': task_2, '3': task_3}
+    while True:
+        show_menu()
+        choice = input('Выберите пункт: ').strip()
+        if choice == '0':
+            return
+        if choice not in tasks:
+            print('Ошибка: неизвестный пункт меню.')
+            continue
+        array_a = read_array('A')
+        array_b = read_array('B')
+        print('Результат:', tasks[choice](array_a, array_b))
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (EOFError, KeyboardInterrupt):
+        print('\nПрограмма завершена.')
